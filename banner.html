@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТМК Баннер</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #1a1a1a;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .banner {
+    width: 600px;
+    height: 750px;
+    background: linear-gradient(160deg, #1c1c1c 0%, #2a2a2a 50%, #111 100%);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #333;
+  }
+
+  /* Фоновые декоративные элементы */
+  .bg-gear {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid rgba(200, 0, 0, 0.08);
+  }
+  .bg-gear-1 {
+    width: 350px; height: 350px;
+    top: -80px; right: -80px;
+  }
+  .bg-gear-2 {
+    width: 220px; height: 220px;
+    bottom: 100px; left: -60px;
+    border-color: rgba(200, 0, 0, 0.05);
+  }
+  .bg-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, rgba(200,0,0,0.15), transparent);
+    height: 1px;
+    width: 100%;
+  }
+  .bg-line-1 { top: 200px; }
+  .bg-line-2 { top: 560px; }
+
+  /* Верхняя красная полоса */
+  .top-bar {
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #c00, #ff2222, #c00);
+  }
+
+  /* Шапка с логотипом */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-box {
+    width: 56px;
+    height: 56px;
+    background: #cc0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+  }
+
+  .logo-text-tmk {
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+
+  .logo-subtitle {
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .logo-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  /* Изображение оборудования */
+  .equipment-area {
+    position: relative;
+    height: 270px;
+    margin: 0 0 0 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #222 0%, #1a1a1a 100%);
+  }
+
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 12px 20px;
+    height: 100%;
+  }
+
+  .eq-item {
+    background: linear-gradient(145deg, #2e2e2e, #1f1f1f);
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .eq-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: #cc0000;
+  }
+
+  .eq-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 6px rgba(200,0,0,0.4));
+  }
+
+  .eq-label {
+    font-size: 9.5px;
+    color: #bbb;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+
+  /* Красная разделительная полоса */
+  .divider-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #cc0000, #ff3333, #cc0000);
+    margin: 0;
+  }
+
+  /* Главный заголовок */
+  .main-title-block {
+    padding: 24px 30px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .title-tag {
+    display: inline-block;
+    background: #cc0000;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    margin-bottom: 14px;
+  }
+
+  .main-title {
+    font-size: 30px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 20px rgba(200,0,0,0.3);
+  }
+
+  .main-title span {
+    color: #cc0000;
+  }
+
+  .main-title-sub {
+    font-size: 14px;
+    color: #888;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* Иконки преимуществ */
+  .features {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px 22px;
+    gap: 10px;
+  }
+
+  .feature-card {
+    flex: 1;
+    background: linear-gradient(145deg, #2a2a2a, #222);
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 16px 10px 14px;
+    text-align: center;
+    position: relative;
+  }
+
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 20%; right: 20%;
+    height: 2px;
+    background: #cc0000;
+    border-radius: 2px;
+  }
+
+  .feature-icon {
+    font-size: 26px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .feature-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+
+  .feature-desc {
+    font-size: 9px;
+    color: #777;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* CTA блок */
+  .cta-block {
+    margin: 0 20px;
+    background: linear-gradient(135deg, #cc0000, #990000);
+    border-radius: 8px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+
+  .cta-text span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    margin-top: 3px;
+    text-transform: none;
+  }
+
+  .cta-btn {
+    background: #fff;
+    color: #cc0000;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 10px 18px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* Нижняя полоса */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 42px;
+    background: #111;
+    border-top: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .bottom-info {
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bottom-dot {
+    width: 4px;
+    height: 4px;
+    background: #cc0000;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <!-- Декор -->
+  <div class="bg-gear bg-gear-1"></div>
+  <div class="bg-gear bg-gear-2"></div>
+  <div class="bg-line bg-line-1"></div>
+  <div class="bg-line bg-line-2"></div>
+
+  <!-- Верхняя полоса -->
+  <div class="top-bar"></div>
+
+  <!-- Шапка -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-box">
+        <div class="logo-text-tmk">ТМК</div>
+      </div>
+      <div>
+        <div class="logo-name">ТМК</div>
+        <div class="logo-subtitle">Торгово-моторная<br>компания</div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:10px;color:#cc0000;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Официальный</div>
+      <div style="font-size:10px;color:#cc0000;font-weight:700;letter-spacing:1px;text-transform:uppercase;">дилер</div>
+    </div>
+  </div>
+
+  <!-- Оборудование -->
+  <div class="equipment-area">
+    <div class="equipment-grid">
+      <div class="eq-item">
+        <div class="eq-icon">🔧</div>
+        <div class="eq-label">Инструмент<br>и оснастка</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🚗</div>
+        <div class="eq-label">Запчасти<br>для авто</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🛢️</div>
+        <div class="eq-label">Масла<br>и жидкости</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">⚙️</div>
+        <div class="eq-label">Подъёмное<br>оборудование</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🔩</div>
+        <div class="eq-label">Расходные<br>материалы</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🏭</div>
+        <div class="eq-label">Гаражное<br>оборудование</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Красная полоса -->
+  <div class="divider-bar"></div>
+
+  <!-- Заголовок -->
+  <div class="main-title-block">
+    <div class="title-tag">Профессиональные поставки</div>
+    <div class="main-title">Снабжение для<br>автобизнеса — <span>под ключ</span></div>
+    <div class="main-title-sub">Всё необходимое для вашего автосервиса</div>
+  </div>
+
+  <!-- Преимущества -->
+  <div class="features">
+    <div class="feature-card">
+      <span class="feature-icon">🏆</span>
+      <div class="feature-title">Официальный<br>дилер</div>
+      <div class="feature-desc">Гарантия качества<br>и подлинности</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📋</span>
+      <div class="feature-title">Работаем<br>с ООО и ИП</div>
+      <div class="feature-desc">Полный<br>документооборот</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📦</span>
+      <div class="feature-title">В наличии<br>и под заказ</div>
+      <div class="feature-desc">Склад + доставка<br>под заказ</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="cta-text">
+      Получите коммерческое предложение
+      <span>Бесплатный расчёт для вашего бизнеса</span>
+    </div>
+    <div class="cta-btn">Узнать цену</div>
+  </div>
+
+  <!-- Нижняя полоса -->
+  <div class="bottom-bar">
+    <div class="bottom-info">
+      <div class="bottom-dot"></div>
+      tmk-auto.ru
+    </div>
+    <div class="bottom-info">
+      <div class="bottom-dot"></div>
+      +7 (800) 000-00-00
+    </div>
+    <div class="bottom-info">
+      <div class="bottom-dot"></div>
+      Доставка по России
+    </div>
+  </div>
+</div>
+</body>
+</html>
